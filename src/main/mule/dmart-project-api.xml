@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="404479b6-79ca-4abc-88d9-53d97b196994" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="dmart-project-apiFlow" doc:id="5b1fade2-aa93-4101-aec5-946001872e02" >
+		<http:listener doc:name="Listener" doc:id="0d184de1-4a47-4613-948a-af4cd4ca2aab" config-ref="HTTP_Listener_config" path="/customer"/>
+		<logger level="INFO" doc:name="Logger" doc:id="b1fc3bc5-f57c-476d-9e61-f3981a3f8e54" message="--------open-----"/>
+		<ee:transform doc:name="Transform Message" doc:id="f0bbfaf4-47cf-4541-aa24-7f1b08a0f879">
+			<ee:message>
+				<ee:set-payload ><![CDATA[300]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="variablesone" ><![CDATA[100]]></ee:set-variable>
+				<ee:set-variable variableName="variabletwo" ><![CDATA[200]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="7b61297e-ca06-4378-834c-72c7f7464352" message="--------closed-----"/>
+	</flow>
+</mule>
